@@ -16,6 +16,7 @@ artifact="$(cd "$artifact" && pwd)"
 git clone --depth 1 --branch "$revision" https://github.com/project-chip/connectedhomeip.git "$checkout"
 cd "$checkout"
 python3 scripts/checkout_submodules.py --shallow --platform android
+sed -i -e 's@https://\$_HOST/maven2/@https://$_HOST/@' -e 's@repo1.maven.org@repo.maven.apache.org/maven2@' -e 's@dist.wso2.org@maven.wso2.org/nexus/content/groups/wso2-public@' third_party/java_deps/set_up_java_deps.sh
 source scripts/bootstrap.sh
 
 target="android-$cpu-chip-tool"

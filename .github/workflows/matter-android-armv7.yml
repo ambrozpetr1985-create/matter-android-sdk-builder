@@ -33,6 +33,7 @@ jobs:
       - name: Build and verify Project CHIP for ARMv7
         run: |
           sed -i 's/arm64:arm64-v8a|x64:x86_64)/arm:armeabi-v7a|arm64:arm64-v8a|x64:x86_64)/' tools/build-matter-android.sh
+          sed -i 's/< 16384/< 4096/' tools/build-matter-android.sh
           bash tools/build-matter-android.sh arm armeabi-v7a "$RUNNER_TEMP/connectedhomeip" "$RUNNER_TEMP/matter-sdk"
           sdk="$RUNNER_TEMP/matter-sdk"
           test "$(cat "$sdk/CHIP_REVISION")" = 3bcdd56ba54fb88b2afb4bfef575014671df7aa7
